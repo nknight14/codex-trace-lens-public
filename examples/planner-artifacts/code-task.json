@@ -1,0 +1,136 @@
+{
+  "schema_version": "codex.trace.planner_artifact.v1",
+  "generated_at": "2026-07-06T08:00:00Z",
+  "matrix_version": "2026-07",
+  "source": {
+    "project": "demo-codebase",
+    "thread_id": "thread-code-demo",
+    "turn_id": "turn-001",
+    "origin": "planner"
+  },
+  "declared": {
+    "source_layer": "declared",
+    "summary": "Plan a bounded code change with independent review.",
+    "planner_role": "planner",
+    "work_packages": [
+      {
+        "id": "wp-scout",
+        "title": "Locate the parser and tests that own the behavior.",
+        "kind": "scout",
+        "owner_hint": "explorer",
+        "depends_on": [],
+        "risk": "low",
+        "dod": [
+          "Return file references and the smallest relevant symbols."
+        ],
+        "verification": [],
+        "stop_conditions": [
+          "Stop if the behavior is not present in this repository."
+        ],
+        "allowed_paths": [
+          ".artifacts/handoff/wp-scout.md"
+        ],
+        "forbidden_paths": []
+      },
+      {
+        "id": "wp-implement",
+        "title": "Apply the scoped parser fix and matching test.",
+        "kind": "execute",
+        "owner_hint": "mech-executor",
+        "depends_on": [
+          "wp-scout"
+        ],
+        "risk": "medium",
+        "dod": [
+          "Patch only the parser and its focused tests."
+        ],
+        "verification": [
+          "python scripts/check.py --level quick"
+        ],
+        "stop_conditions": [
+          "Stop after repeated focused test failure."
+        ],
+        "allowed_paths": [
+          ".artifacts/handoff/wp-implement.md"
+        ],
+        "forbidden_paths": []
+      },
+      {
+        "id": "wp-review",
+        "title": "Review the diff and verification evidence.",
+        "kind": "review",
+        "owner_hint": "reviewer",
+        "depends_on": [
+          "wp-implement"
+        ],
+        "risk": "medium",
+        "dod": [
+          "Return accept, fix-required, or reject with file references."
+        ],
+        "verification": [],
+        "stop_conditions": [
+          "Stop if the diff includes paths outside the brief."
+        ],
+        "allowed_paths": [
+          ".artifacts/handoff/wp-review.md"
+        ],
+        "forbidden_paths": []
+      }
+    ],
+    "waves": [
+      {
+        "id": "wave-1",
+        "profile": "serial",
+        "work_packages": [
+          "wp-scout"
+        ]
+      },
+      {
+        "id": "wave-2",
+        "profile": "packed",
+        "work_packages": [
+          "wp-implement"
+        ]
+      },
+      {
+        "id": "wave-3",
+        "profile": "serial",
+        "work_packages": [
+          "wp-review"
+        ]
+      }
+    ],
+    "scheduler_profile": "balanced",
+    "write_leases": [
+      {
+        "package_id": "wp-scout",
+        "owner": "explorer",
+        "paths": [
+          ".artifacts/handoff/wp-scout.md"
+        ]
+      },
+      {
+        "package_id": "wp-implement",
+        "owner": "mech-executor",
+        "paths": [
+          ".artifacts/handoff/wp-implement.md"
+        ]
+      },
+      {
+        "package_id": "wp-review",
+        "owner": "reviewer",
+        "paths": [
+          ".artifacts/handoff/wp-review.md"
+        ]
+      }
+    ],
+    "parallel_write": {
+      "work_package_plan_count": 3,
+      "write_lease_count": 3,
+      "parallel_write_package_count": 2,
+      "write_conflict_count": 0,
+      "main_unplanned_edit_count": 0,
+      "review_after_parallel_write_count": 1
+    }
+  }
+}

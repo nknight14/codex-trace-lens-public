@@ -1,0 +1,132 @@
+{
+  "schema_version": "codex.trace.planner_artifact.v1",
+  "generated_at": "2026-07-06T08:05:00Z",
+  "matrix_version": "2026-07",
+  "source": {
+    "project": "demo-dashboard",
+    "thread_id": "thread-ui-demo",
+    "turn_id": "turn-002",
+    "origin": "planner"
+  },
+  "declared": {
+    "source_layer": "declared",
+    "summary": "Plan a visible UI improvement with browser evidence.",
+    "planner_role": "planner",
+    "work_packages": [
+      {
+        "id": "wp-map-ui",
+        "title": "Identify the panels and CSS classes affected by the interaction.",
+        "kind": "scout",
+        "owner_hint": "explorer",
+        "depends_on": [],
+        "risk": "low",
+        "dod": [
+          "Return the affected files and existing tests."
+        ],
+        "verification": [],
+        "stop_conditions": [
+          "Stop if the UI surface is not covered by tests."
+        ],
+        "allowed_paths": [
+          ".artifacts/handoff/wp-map-ui.md"
+        ],
+        "forbidden_paths": []
+      },
+      {
+        "id": "wp-polish-ui",
+        "title": "Implement the visual and interaction adjustment.",
+        "kind": "execute",
+        "owner_hint": "mech-executor",
+        "depends_on": [
+          "wp-map-ui"
+        ],
+        "risk": "medium",
+        "dod": [
+          "Update the relevant UI files without broad restyling."
+        ],
+        "verification": [
+          "python scripts/check.py --level quick"
+        ],
+        "stop_conditions": [
+          "Stop if layout tests or browser smoke cannot run."
+        ],
+        "allowed_paths": [
+          ".artifacts/handoff/wp-polish-ui.md"
+        ],
+        "forbidden_paths": []
+      },
+      {
+        "id": "wp-visual-verify",
+        "title": "Verify the rendered page behavior.",
+        "kind": "validate",
+        "owner_hint": "main",
+        "depends_on": [
+          "wp-polish-ui"
+        ],
+        "risk": "medium",
+        "dod": [
+          "Capture browser evidence or explain why it is unavailable."
+        ],
+        "verification": [
+          "python scripts/check.py --level full --skip-browser-if-unavailable"
+        ],
+        "stop_conditions": [
+          "Stop if the browser shows overlapping or stale UI."
+        ],
+        "allowed_paths": [
+          ".artifacts/handoff/wp-visual-verify.md"
+        ],
+        "forbidden_paths": []
+      }
+    ],
+    "waves": [
+      {
+        "id": "wave-1",
+        "profile": "serial",
+        "work_packages": [
+          "wp-map-ui"
+        ]
+      },
+      {
+        "id": "wave-2",
+        "profile": "serial",
+        "work_packages": [
+          "wp-polish-ui",
+          "wp-visual-verify"
+        ]
+      }
+    ],
+    "scheduler_profile": "balanced",
+    "write_leases": [
+      {
+        "package_id": "wp-map-ui",
+        "owner": "explorer",
+        "paths": [
+          ".artifacts/handoff/wp-map-ui.md"
+        ]
+      },
+      {
+        "package_id": "wp-polish-ui",
+        "owner": "mech-executor",
+        "paths": [
+          ".artifacts/handoff/wp-polish-ui.md"
+        ]
+      },
+      {
+        "package_id": "wp-visual-verify",
+        "owner": "main",
+        "paths": [
+          ".artifacts/handoff/wp-visual-verify.md"
+        ]
+      }
+    ],
+    "parallel_write": {
+      "work_package_plan_count": 3,
+      "write_lease_count": 3,
+      "parallel_write_package_count": 2,
+      "write_conflict_count": 0,
+      "main_unplanned_edit_count": 0,
+      "review_after_parallel_write_count": 0
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "version": "local-estimate-2026-07",
+  "notes": "Local quota-burn assumptions for subscription-mode analysis. These are not official billing or quota weights.",
+  "weights": {
+    "gpt-5.5": 1.0,
+    "gpt-5.4:high": 0.7,
+    "gpt-5.4:xhigh": 0.85,
+    "gpt-5.4-mini": 0.2
+  }
+}

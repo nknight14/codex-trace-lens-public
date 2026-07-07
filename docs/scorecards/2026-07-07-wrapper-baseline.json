@@ -1,0 +1,62 @@
+{
+  "schema_version": "codex.trace.delegation_scorecard.v1",
+  "generated_at": "2026-07-06T14:33:49.509425+00:00",
+  "matrix_version": "2026-07",
+  "source": {
+    "kind": "comparison_rows",
+    "input_count": 6,
+    "comparison_run_count": 6
+  },
+  "run_count": 6,
+  "groups": {
+    "delegation_economics": {
+      "delegated_run_count": 3,
+      "delegation_rate": 0.5,
+      "small_task_delegated_run_count": 3,
+      "estimated_spawn_overhead_tokens": 74744,
+      "spawn_overhead_sample_count": 6
+    },
+    "parallel_effectiveness": {
+      "rows_with_parallel_efficiency": 3,
+      "average_parallel_efficiency": 1.2119,
+      "total_main_wait_blocked_ms": 126528,
+      "average_main_wait_blocked_ms": 21088.0,
+      "high_blocked_run_count": 1,
+      "main_thread_token_share": null,
+      "main_thread_token_share_missing_reason": "comparison rows do not yet expose source-specific main/subagent token split; Desktop rollout sources can support this later, while wrapper traces may remain aggregate-only"
+    },
+    "quality_gates": {
+      "reviewer_outcome_count": 1,
+      "reviewer_known_outcome_count": 1,
+      "reviewer_accept_count": 0,
+      "reviewer_fix_required_count": 1,
+      "reviewer_reject_count": 0,
+      "reviewer_unknown_count": 0,
+      "reviewer_fix_required_rate": 1.0,
+      "delegated_verification_count": 6,
+      "delegated_verification_known_count": 0,
+      "delegated_verification_pass_count": 0,
+      "delegated_verification_fail_count": 0,
+      "delegated_verification_unknown_count": 6,
+      "delegated_verification_pass_rate": null,
+      "repair_round_count": 1,
+      "premature_close_count": 0,
+      "missing_reason": ""
+    },
+    "calibration_and_drift": {
+      "matrix_version": "2026-07",
+      "matrix_deviation_count": null,
+      "planner_drift_count": null,
+      "missing_reason": "planner declared evidence and matrix decision records are not yet linked to comparison rows"
+    }
+  },
+  "baseline": {
+    "id": "2026-07-07-wrapper-captures",
+    "release_candidate": "v0.2.0",
+    "scorecard_code_commit": "9aa7e8b73ede77f25dfa815d2763321875827d06",
+    "data_source": "repo logs/codex-runs/*.jsonl",
+    "sample_size": 6,
+    "source_privacy": "repository fixture/capture paths omitted from archived scorecard rows",
+    "interpretation_note": "Wrapper captures are suitable for trend baselines; reviewer outcome sample is small in this baseline."
+  }
+}

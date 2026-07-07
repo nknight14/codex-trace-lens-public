@@ -1,0 +1,61 @@
+{
+  "fallbackRole": "subagent",
+  "rules": [
+    {
+      "role": "reviewer",
+      "keywords": ["reviewer", "请 review", "review 本次", "审查"]
+    },
+    {
+      "role": "explorer",
+      "keywords": ["只读检查", "best insertion point", "最佳插入点", "推荐插入位置", "explorer"]
+    },
+    {
+      "role": "mech-executor",
+      "keywords": ["docs-only edit", "只能编辑", "make the smallest", "做最小", "definition of done"]
+    },
+    {
+      "role": "researcher",
+      "keywords": ["role: researcher"]
+    },
+    {
+      "role": "extractor",
+      "keywords": ["role: extractor"]
+    },
+    {
+      "role": "analyst",
+      "keywords": ["role: analyst"]
+    },
+    {
+      "role": "validator",
+      "keywords": ["role: validator"]
+    },
+    {
+      "role": "drafter",
+      "keywords": ["role: drafter"]
+    },
+    {
+      "role": "editor",
+      "keywords": ["role: editor"]
+    },
+    {
+      "role": "fact-checker",
+      "keywords": ["role: fact-checker"]
+    },
+    {
+      "role": "risk-checker",
+      "keywords": ["role: risk-checker"]
+    },
+    {
+      "role": "triager",
+      "keywords": ["role: triager"]
+    },
+    {
+      "role": "state-scout",
+      "keywords": ["role: state-scout"]
+    },
+    {
+      "role": "evidence-mapper",
+      "keywords": ["role: evidence-mapper"]
+    }
+  ]
+}

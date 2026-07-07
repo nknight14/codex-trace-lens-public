@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Codex Trace Viewer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="app">
+      <header class="topbar">
+        <div class="brand">
+          <button class="icon-button" type="button" aria-label="Toggle run list" id="toggleSidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7 8l4 4-4 4M13 16h5" /></svg>
+          </span>
+          <h1>Codex Trace Viewer</h1>
+        </div>
+
+        <div class="toolbar">
+          <span class="live-pill" id="liveStatus" hidden>Snapshot</span>
+          <input id="fileInput" type="file" accept=".jsonl,.json,application/json,text/plain" hidden />
+          <button class="control-button" type="button" id="importButton">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M4 17v3h16v-3" /></svg>
+            Import JSON
+          </button>
+          <button class="control-button" type="button" id="sampleButton">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12v14H6zM9 9h6M9 13h6" /></svg>
+            Load Demo
+          </button>
+          <button class="control-button" type="button" id="markdownExportButton" title="Export the active run summary as Markdown" aria-label="Export active run Markdown">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h6" /></svg>
+            <span id="markdownExportLabel">Export MD</span>
+          </button>
+          <select id="staleThresholdControl" class="select-control compact stale-threshold" aria-label="Stale threshold">
+            <option value="120000">Stale 2m</option>
+            <option value="300000">Stale 5m</option>
+            <option value="900000">Stale 15m</option>
+            <option value="1800000">Stale 30m</option>
+          </select>
+          <select id="viewPresetControl" class="select-control compact view-preset" aria-label="View preset">
+            <option value="review">Review</option>
+            <option value="live">Live</option>
+            <option value="performance">Performance</option>
+          </select>
+        </div>
+
+        <div class="searchbar">
+          <input id="searchInput" type="search" placeholder="Search events, lanes, commands..." />
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM16 16l4 4" /></svg>
+        </div>
+
+        <select id="statusFilter" class="select-control" aria-label="Filter by status">
+          <option value="all">All Statuses</option>
+          <option value="started">Started</option>
+          <option value="in_progress">In Progress</option>
+          <option value="completed">Completed</option>
+          <option value="failed">Failed</option>
+          <option value="event">Other</option>
+        </select>
+      </header>
+
+      <aside class="sidebar" id="sidebar">
+        <div class="panel-heading">
+          <h2>Threads</h2>
+          <button class="icon-button small" type="button" id="refreshButton" aria-label="Reload current data">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" /></svg>
+          </button>
+        </div>
+        <div class="project-filter" id="projectFilter" hidden></div>
+        <div class="run-list" id="runList"></div>
+        <div class="sidebar-footer">
+          <span id="loadedSummary">No thread loaded</span>
+          <button class="icon-button small" type="button" id="collapseButton" aria-label="Collapse run list">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="workspace" id="workspace">
+        <section class="drop-zone" id="dropZone">
+          <div>
+          <strong>Drop trace or analysis JSON here</strong>
+          <span>Threads and trends load into the dashboard.</span>
+          </div>
+        </section>
+
+        <section class="attention-bar" id="attentionBar" hidden></section>
+
+        <section class="metric-panel" aria-label="Token usage" id="metricPanel"></section>
+
+        <section class="rollout-summary-panel" id="rolloutSummaryPanel" hidden></section>
+
+        <section class="session-context-panel" id="sessionContextPanel" hidden></section>
+
+        <section class="thread-turns-panel" id="threadTurnsPanel" hidden></section>
+
+        <section class="comparison-panel" aria-label="Thread comparison" id="comparisonPanel" hidden>
+          <div class="section-title compact-title">
+            <div>
+              <h2>Thread Comparison</h2>
+              <span id="comparisonSubtitle">Rank threads by duration and token use</span>
+            </div>
+            <div class="comparison-actions">
+              <label for="comparisonStateFilter">Filter</label>
+              <select id="comparisonStateFilter" class="select-control compact">
+                <option value="all">All Runs</option>
+                <option value="flagged">Flagged</option>
+                <option value="running">Running</option>
+                <option value="stale">Stale</option>
+                <option value="completed">Completed</option>
+                <option value="failed">Failed</option>
+                <option value="waiting">Waiting</option>
+              </select>
+              <label for="comparisonSortField">Sort</label>
+              <select id="comparisonSortField" class="select-control compact">
+                <option value="duration">Duration</option>
+                <option value="tokens">Tokens</option>
+                <option value="subagents">Subagents</option>
+                <option value="commands">Commands</option>
+                <option value="lifecycle">Run State</option>
+                <option value="label">Thread</option>
+              </select>
+              <button class="control-button subtle" type="button" id="comparisonSortDirection">Desc</button>
+              <button class="control-button subtle" type="button" id="comparisonExportButton" title="Export visible comparison rows as JSON" aria-label="Export comparison JSON">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M5 19h14" /></svg>
+                <span id="comparisonExportLabel">Export JSON</span>
+              </button>
+            </div>
+          </div>
+          <div class="comparison-insights" id="comparisonInsights"></div>
+          <div class="comparison-table" id="comparisonTable"></div>
+        </section>
+
+        <section class="delegation-fit-panel" aria-label="Delegation fit" id="delegationFitPanel" hidden>
+          <div class="section-title compact-title">
+            <div>
+              <h2>Delegation Fit</h2>
+              <span id="delegationFitSubtitle">Over, under, and lifecycle delegation signals</span>
+            </div>
+          </div>
+          <div class="delegation-fit-grid" id="delegationFitGrid"></div>
+        </section>
+
+        <section class="trend-panel" aria-label="Performance trends" id="trendPanel" hidden>
+          <div class="section-title compact-title">
+            <div>
+              <h2>Performance Trends</h2>
+              <span id="trendSubtitle">Drop comparison or trends JSON to inspect historical changes</span>
+            </div>
+          </div>
+          <div class="trend-insights" id="trendInsights"></div>
+          <div class="trend-table" id="trendTable"></div>
+        </section>
+
+        <section class="runtime-panel" aria-label="Agent runtime" id="runtimePanel"></section>
+
+        <section class="delegation-panel" aria-label="Delegation map" id="delegationPanel" hidden>
+          <div class="section-title compact-title">
+            <div>
+              <h2>Delegation Map</h2>
+              <span id="delegationSubtitle">Main-thread delegation captured in this trace</span>
+            </div>
+          </div>
+          <div class="delegation-map" id="delegationMap"></div>
+        </section>
+
+        <section class="performance-panel" aria-label="Performance summary" id="performancePanel" hidden>
+          <div class="section-title compact-title">
+            <div>
+              <h2>Performance Summary</h2>
+              <span id="performanceSubtitle">Durations from captured timestamps</span>
+            </div>
+          </div>
+          <div class="performance-grid" id="performanceGrid"></div>
+        </section>
+
+        <section class="timeline-panel" id="timelinePanel">
+          <div class="section-title">
+            <div>
+              <h2 id="timelineTitle">Execution Timeline</h2>
+              <span id="timelineSubtitle">Event order by lane</span>
+            </div>
+            <div class="timeline-actions">
+              <button class="control-button subtle" type="button" id="rawEventsButton">Raw events</button>
+              <label for="densityControl">Density</label>
+              <select id="densityControl" class="select-control compact">
+                <option value="comfortable">Comfortable</option>
+                <option value="compact">Compact</option>
+              </select>
+              <button class="control-button subtle" type="button" id="resetFiltersButton">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4" /></svg>
+                Reset
+              </button>
+            </div>
+          </div>
+          <div class="timeline-legend" id="timelineLegend" aria-label="Timeline legend and filters"></div>
+          <div class="timeline-grid" id="timelineGrid"></div>
+        </section>
+
+        <section class="distribution-panel" id="distributionPanel">
+          <div class="section-title">
+            <div>
+              <h2>Raw Event Evidence</h2>
+              <span>Evidence table and counts from the filtered raw event stream</span>
+            </div>
+            <button class="control-button subtle" type="button" id="tableToggle">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M10 5v14" /></svg>
+              Raw Event Table
+            </button>
+          </div>
+          <div class="distribution-grid" id="distributionGrid"></div>
+          <div class="event-table-wrap" id="eventTableWrap" hidden>
+            <table class="event-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Lane</th>
+                  <th>Event</th>
+                  <th>Status</th>
+                  <th>Detail</th>
+                </tr>
+              </thead>
+              <tbody id="eventTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <aside class="inspector">
+        <div class="panel-heading">
+          <h2>Event Inspector</h2>
+          <button class="icon-button small" type="button" id="clearSelection" aria-label="Clear selected event">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <div id="inspectorBody" class="inspector-body"></div>
+      </aside>
+    </div>
+
+    <script src="./viewer-config.js"></script>
+    <script src="./timeline-model.js"></script>
+    <script src="./viewer-state.js"></script>
+    <script src="./viewer-selectors.js"></script>
+    <script src="./viewer-render.js"></script>
+    <script src="./viewer-model.js"></script>
+    <script src="./viewer-timeline.js"></script>
+    <script src="./viewer-live.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

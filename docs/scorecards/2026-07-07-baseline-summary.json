@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-07-06T14:34:13.553802+00:00",
+  "release_candidate": "v0.2.0",
+  "scorecard_code_commit": "9aa7e8b73ede77f25dfa815d2763321875827d06",
+  "scorecards": [
+    {
+      "file": "2026-07-07-wrapper-baseline.json",
+      "sample_size": 6,
+      "delegation_rate": 0.5,
+      "average_parallel_efficiency": 1.2119,
+      "reviewer_fix_required_rate": 1.0,
+      "reviewer_outcome_count": 1,
+      "trend_note": "eligible for wrapper-capture trend baselines"
+    },
+    {
+      "file": "2026-07-07-desktop-multi-agent-baseline.json",
+      "sample_size": 6,
+      "delegation_rate": 1.0,
+      "average_parallel_efficiency": 1.0443,
+      "reviewer_fix_required_rate": 0.5,
+      "reviewer_outcome_count": 8,
+      "trend_note": "delegation_rate is selection-biased; do not trend that field"
+    }
+  ]
+}

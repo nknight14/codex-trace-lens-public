@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"main","_captured_at":"2026-07-02T11:00:00Z"}
+{"type":"item.completed","item":{"id":"spawn_1","type":"collab_tool_call","tool":"spawn_agent","prompt":"Review the changed files and report only findings.","receiver_thread_ids":["review"],"status":"completed"},"_captured_at":"2026-07-02T11:00:05Z"}
+not-json
+"literal-json-value"
+{"type":"item.completed","item":{"id":"wait_1","type":"collab_tool_call","tool":"wait","receiver_thread_ids":["review"],"status":"completed"},"_captured_at":"2026-07-02T11:00:25Z"}
+{"type":"turn.completed","usage":{"input_tokens":700,"output_tokens":120},"_captured_at":"2026-07-02T11:00:40Z"}

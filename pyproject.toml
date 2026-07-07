@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codex-trace-lens"
+version = "0.2.1"
+description = "Local-first Codex trace viewer and launcher"
+requires-python = ">=3.10"
+
+[project.scripts]
+ctlens = "codex_trace_lens.cli:main"
+trace-lens = "codex_trace_lens.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["codex_trace_lens*"]
+
+[tool.setuptools.data-files]
+"codex_trace_lens_data/config" = [
+  "config/role-inference-rules.json",
+]
+"codex_trace_lens_data/scripts" = [
+  "scripts/analyze_codex_trace_performance.py",
+  "scripts/build_delegation_scorecard.py",
+  "scripts/build_metrics_bundle.py",
+  "scripts/check_module_boundaries.py",
+  "scripts/check_public_hygiene.py",
+  "scripts/codex_trace_thresholds.py",
+  "scripts/compare_codex_trace_performance.py",
+  "scripts/invoke-codex-traced.ps1",
+  "scripts/invoke_codex_traced.py",
+  "scripts/render_codex_trace_ui.py",
+  "scripts/serve_codex_trace_ui.py",
+  "scripts/summarize_codex_trace_trends.py",
+  "scripts/validate_codex_trace_contracts.py",
+  "scripts/visualize_codex_jsonl.py",
+]
+"codex_trace_lens_data/tools/codex-trace-viewer" = [
+  "tools/codex-trace-viewer/app.js",
+  "tools/codex-trace-viewer/index.html",
+  "tools/codex-trace-viewer/styles.css",
+  "tools/codex-trace-viewer/viewer-config.js",
+  "tools/codex-trace-viewer/timeline-model.js",
+  "tools/codex-trace-viewer/viewer-state.js",
+  "tools/codex-trace-viewer/viewer-selectors.js",
+  "tools/codex-trace-viewer/viewer-render.js",
+  "tools/codex-trace-viewer/viewer-model.js",
+  "tools/codex-trace-viewer/viewer-timeline.js",
+  "tools/codex-trace-viewer/viewer-live.js",
+]

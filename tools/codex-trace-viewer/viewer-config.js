@@ -1,0 +1,51 @@
+(function () {
+  "use strict";
+
+  window.TraceViewerConfig = Object.freeze({
+    distributionPalette: ["#276ef1", "#2f9e44", "#f59f00", "#7950f2", "#0ca6a6", "#6b7280", "#e03131"],
+    axisPositions: [10, 30, 50, 70, 90],
+    toolActors: ["shell", "tool", "files", "web"],
+    viewerVersion: "0.3.0",
+    parserVersion: "collab-v2",
+    comparisonSchemaVersion: "codex.trace.performance.compare.v1",
+    trendSchemaVersion: "codex.trace.performance.trends.v1",
+    thresholds: {
+      staleAfterMs: 120000,
+      comparisonSlowRunMs: 120000,
+      comparisonTokenHeavyTokens: 100000,
+      idleGapMs: 1000,
+      staleOptionsMs: [120000, 300000, 900000, 1800000],
+    },
+    roleInference: {
+      fallbackRole: "subagent",
+      rules: [
+        { role: "reviewer", keywords: ["reviewer", "请 review", "review 本次", "审查"] },
+        { role: "explorer", keywords: ["只读检查", "best insertion point", "最佳插入点", "推荐插入位置", "explorer"] },
+        { role: "mech-executor", keywords: ["docs-only edit", "只能编辑", "make the smallest", "做最小", "definition of done"] },
+        { role: "researcher", keywords: ["role: researcher"] },
+        { role: "extractor", keywords: ["role: extractor"] },
+        { role: "analyst", keywords: ["role: analyst"] },
+        { role: "validator", keywords: ["role: validator"] },
+        { role: "drafter", keywords: ["role: drafter"] },
+        { role: "editor", keywords: ["role: editor"] },
+        { role: "fact-checker", keywords: ["role: fact-checker"] },
+        { role: "risk-checker", keywords: ["role: risk-checker"] },
+        { role: "triager", keywords: ["role: triager"] },
+        { role: "state-scout", keywords: ["role: state-scout"] },
+        { role: "evidence-mapper", keywords: ["role: evidence-mapper"] },
+      ],
+    },
+    timelineClusterMinEvents: 24,
+    timelineClusterGap: 0.018,
+    timelineLargeEventThreshold: 1000,
+    timelineSpanClusterMinBars: 18,
+    desktopIdleGapThresholdMs: 5 * 60 * 1000,
+    desktopActiveIdleGapMs: 3 * 60 * 1000,
+    desktopActiveSmallGapMs: 12 * 1000,
+    desktopOverviewSignificantTurnLimit: 16,
+    detailAutoLoadEventLimit: 750,
+    eventTableRowLimit: 500,
+    slowSegmentMinFraction: 0.2,
+    timelineAgentTypes: ["main", "explorer", "mech-executor", "reviewer", "subagent", "tool", "files"],
+  });
+})();

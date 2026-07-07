@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"main","_captured_at":"2026-07-02T10:00:00Z"}
+{"type":"turn.started","_captured_at":"2026-07-02T10:00:02Z"}
+{"type":"item.started","item":{"id":"cmd_live","type":"command_execution","command":"python -m unittest discover -s tests","status":"in_progress"},"_captured_at":"2026-07-02T10:00:10Z"}
+{"type":"item.completed","item":{"id":"note_live","type":"agent_message","text":"Still investigating; usage will arrive when the turn completes.","status":"completed"},"_captured_at":"2026-07-02T10:00:20Z"}

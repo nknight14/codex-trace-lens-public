@@ -1,0 +1,9 @@
+{
+  "exported_at_utc": "2026-07-07T10:01:59Z",
+  "history_mode": "squashed-export",
+  "schema": "codex_trace_lens.public_release_source.v1",
+  "source_commit": "52e25f604f9a92efa982663aa3f3129d56f8b19c",
+  "source_ref": "HEAD",
+  "source_tree": "36ba1b4e1520c04014cf8d22c70bdad155b02f76",
+  "version": "0.2.1"
+}

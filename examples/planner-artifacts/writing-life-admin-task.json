@@ -1,0 +1,128 @@
+{
+  "schema_version": "codex.trace.planner_artifact.v1",
+  "generated_at": "2026-07-06T08:15:00Z",
+  "matrix_version": "2026-07",
+  "source": {
+    "project": "demo-life-admin",
+    "thread_id": "thread-life-demo",
+    "turn_id": "turn-004",
+    "origin": "planner"
+  },
+  "declared": {
+    "source_layer": "declared",
+    "summary": "Plan a non-code drafting task that remains human-gated.",
+    "planner_role": "planner",
+    "work_packages": [
+      {
+        "id": "wp-gather-context",
+        "title": "Gather the provided requirements and constraints.",
+        "kind": "scout",
+        "owner_hint": "main",
+        "depends_on": [],
+        "risk": "medium",
+        "dod": [
+          "Summarize facts without adding unstated commitments."
+        ],
+        "verification": [],
+        "stop_conditions": [
+          "Stop if sending, signing, or payment would be required."
+        ],
+        "allowed_paths": [
+          ".artifacts/handoff/wp-gather-context.md"
+        ],
+        "forbidden_paths": []
+      },
+      {
+        "id": "wp-draft",
+        "title": "Draft a concise response for user review.",
+        "kind": "write",
+        "owner_hint": "drafter",
+        "depends_on": [
+          "wp-gather-context"
+        ],
+        "risk": "medium",
+        "dod": [
+          "Provide a draft and a short checklist of user-confirmed fields."
+        ],
+        "verification": [],
+        "stop_conditions": [
+          "Do not send or submit the draft."
+        ],
+        "allowed_paths": [
+          ".artifacts/handoff/wp-draft.md"
+        ],
+        "forbidden_paths": []
+      },
+      {
+        "id": "wp-human-gate",
+        "title": "Keep final action with the user.",
+        "kind": "review",
+        "owner_hint": "main",
+        "depends_on": [
+          "wp-draft"
+        ],
+        "risk": "high",
+        "dod": [
+          "Mark the action as requiring explicit user confirmation."
+        ],
+        "verification": [],
+        "stop_conditions": [
+          "Stop before any live user-data mutation."
+        ],
+        "allowed_paths": [
+          ".artifacts/handoff/wp-human-gate.md"
+        ],
+        "forbidden_paths": []
+      }
+    ],
+    "waves": [
+      {
+        "id": "wave-1",
+        "profile": "serial",
+        "work_packages": [
+          "wp-gather-context",
+          "wp-draft"
+        ]
+      },
+      {
+        "id": "wave-2",
+        "profile": "serial",
+        "work_packages": [
+          "wp-human-gate"
+        ]
+      }
+    ],
+    "scheduler_profile": "balanced",
+    "write_leases": [
+      {
+        "package_id": "wp-gather-context",
+        "owner": "main",
+        "paths": [
+          ".artifacts/handoff/wp-gather-context.md"
+        ]
+      },
+      {
+        "package_id": "wp-draft",
+        "owner": "drafter",
+        "paths": [
+          ".artifacts/handoff/wp-draft.md"
+        ]
+      },
+      {
+        "package_id": "wp-human-gate",
+        "owner": "main",
+        "paths": [
+          ".artifacts/handoff/wp-human-gate.md"
+        ]
+      }
+    ],
+    "parallel_write": {
+      "work_package_plan_count": 3,
+      "write_lease_count": 3,
+      "parallel_write_package_count": 2,
+      "write_conflict_count": 0,
+      "main_unplanned_edit_count": 0,
+      "review_after_parallel_write_count": 1
+    }
+  }
+}

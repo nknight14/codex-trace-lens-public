@@ -1,0 +1,128 @@
+{
+  "schema_version": "codex.trace.planner_artifact.v1",
+  "generated_at": "2026-07-06T08:10:00Z",
+  "matrix_version": "2026-07",
+  "source": {
+    "project": "demo-review",
+    "thread_id": "thread-urgent-demo",
+    "turn_id": "turn-003",
+    "origin": "planner"
+  },
+  "declared": {
+    "source_layer": "declared",
+    "summary": "Plan a time-boxed read-heavy investigation.",
+    "planner_role": "planner",
+    "work_packages": [
+      {
+        "id": "wp-inventory",
+        "title": "Map likely files and recent changes.",
+        "kind": "scout",
+        "owner_hint": "explorer",
+        "depends_on": [],
+        "risk": "low",
+        "dod": [
+          "Return a compact inventory with file references."
+        ],
+        "verification": [],
+        "stop_conditions": [
+          "Stop at the time box or after the top five files are identified."
+        ],
+        "allowed_paths": [
+          ".artifacts/handoff/wp-inventory.md"
+        ],
+        "forbidden_paths": []
+      },
+      {
+        "id": "wp-risk-read",
+        "title": "Read only the decisive slices and list risks.",
+        "kind": "scout",
+        "owner_hint": "explorer",
+        "depends_on": [
+          "wp-inventory"
+        ],
+        "risk": "medium",
+        "dod": [
+          "Return no more than ten findings with line references."
+        ],
+        "verification": [],
+        "stop_conditions": [
+          "Stop if evidence is insufficient rather than broadening scope."
+        ],
+        "allowed_paths": [
+          ".artifacts/handoff/wp-risk-read.md"
+        ],
+        "forbidden_paths": []
+      },
+      {
+        "id": "wp-main-decision",
+        "title": "Make the final recommendation in the main thread.",
+        "kind": "plan",
+        "owner_hint": "main",
+        "depends_on": [
+          "wp-risk-read"
+        ],
+        "risk": "medium",
+        "dod": [
+          "State the recommended action and residual uncertainty."
+        ],
+        "verification": [],
+        "stop_conditions": [
+          "Do not mutate files during this read-only investigation."
+        ],
+        "allowed_paths": [
+          ".artifacts/handoff/wp-main-decision.md"
+        ],
+        "forbidden_paths": []
+      }
+    ],
+    "waves": [
+      {
+        "id": "wave-1",
+        "profile": "packed",
+        "work_packages": [
+          "wp-inventory",
+          "wp-risk-read"
+        ]
+      },
+      {
+        "id": "wave-2",
+        "profile": "serial",
+        "work_packages": [
+          "wp-main-decision"
+        ]
+      }
+    ],
+    "scheduler_profile": "balanced",
+    "write_leases": [
+      {
+        "package_id": "wp-inventory",
+        "owner": "explorer",
+        "paths": [
+          ".artifacts/handoff/wp-inventory.md"
+        ]
+      },
+      {
+        "package_id": "wp-risk-read",
+        "owner": "explorer",
+        "paths": [
+          ".artifacts/handoff/wp-risk-read.md"
+        ]
+      },
+      {
+        "package_id": "wp-main-decision",
+        "owner": "main",
+        "paths": [
+          ".artifacts/handoff/wp-main-decision.md"
+        ]
+      }
+    ],
+    "parallel_write": {
+      "work_package_plan_count": 3,
+      "write_lease_count": 3,
+      "parallel_write_package_count": 2,
+      "write_conflict_count": 0,
+      "main_unplanned_edit_count": 0,
+      "review_after_parallel_write_count": 0
+    }
+  }
+}
